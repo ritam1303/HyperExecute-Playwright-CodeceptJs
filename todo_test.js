@@ -1,13 +1,10 @@
 Feature('ToDo');
 
 Scenario('create todo item', ({ I }) => {
-  I.amOnPage('https://lambdatest.github.io/sample-todo-app/');
-  I.wait(10);
-  I.fillField('Want to add more', 'Write a guide');
-  I.wait(10);
+  I.amOnPage('https://www.testmuai.com/selenium-playground/todo-app/');
+  I.waitForElement('#sampletodotext', 20);
+  I.fillField('#sampletodotext', 'Write a guide');
   I.click('#addbutton');
-  I.wait(10);
-  I.see('Write a guide');
-  I.wait(10);
-  I.see('6 of 6 remaining', '.ng-binding');
+  I.waitForText('Write a guide', 10);
+  I.see('6 of 6 tasks remaining');
 });

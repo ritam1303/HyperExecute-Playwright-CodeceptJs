@@ -4,8 +4,7 @@ const { setHeadlessWhen } = require('@codeceptjs/configure');
 // export HEADLESS=true && npx codeceptjs run
 setHeadlessWhen(process.env.HEADLESS);
 
-const cp = require('child_process');
-const clientPlaywrightVersion = cp.execSync('npx playwright --version').toString().trim().split(' ')[1];
+const clientPlaywrightVersion = require('playwright/package.json').version;
 
 const capabilities = {
   'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
@@ -18,7 +17,8 @@ const capabilities = {
     'accessKey': process.env.LT_ACCESS_KEY,
     // 'network': true,
     'video': true,
-    'console': true
+    'console': true,
+    'playwrightClientVersion': clientPlaywrightVersion
   }
 };
 
@@ -41,7 +41,6 @@ exports.config = {
   mocha: {},
   name: 'codeceptjs',
   plugins: {
-    pauseOnFail: {},
     retryFailedStep: {
       enabled: true
     },
