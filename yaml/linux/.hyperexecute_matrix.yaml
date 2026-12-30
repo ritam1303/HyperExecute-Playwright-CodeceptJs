@@ -2,7 +2,7 @@
 version: '0.1'
 matrix:
   os: [linux]
-  files: ["github_test.js","react_app_test.js","todo_test.js"]
+  files: ["todo_checklist_test.js","react_app_test.js","todo_test.js"]
 runson: ${matrix.os}
 runtime:
   - language: node
