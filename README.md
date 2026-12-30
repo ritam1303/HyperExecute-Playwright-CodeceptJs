@@ -112,3 +112,7 @@ What started as a high-performance cloud testing platform has transformed into a
 ## Support
 
 Got a question? Email [support@testmuai.com](mailto:support@testmuai.com) or chat with us 24x7 from our chat portal.
+
+## Dependency overrides
+
+`package.json` uses `overrides` to force newer major versions of some transitive dependencies (axios, @xmldom/xmldom, cross-spawn, joi, serialize-javascript) to clear known advisories. Run the YAMLs again after changing CodeceptJS or these versions.
